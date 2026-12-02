@@ -6,6 +6,8 @@
 
 #include "AttackManager.hpp"
 
+#include <limits>
+
 #include <drivers/drv_hrt.h>
 
 namespace attack
@@ -164,6 +166,8 @@ void AttackManager::publish_status(uint64_t now_us)
 		status.param_b[ch] = _specs[ch].b;
 		status.param_c[ch] = _specs[ch].c;
 		status.param_d[ch] = _specs[ch].d;
+		// Last value consumed by the injection point (after attack; pre-attack input while idle).
+		status.value[ch] = _state[ch].has_last ? _state[ch].last_value : std::numeric_limits<double>::quiet_NaN();
 	}
 
 	pthread_mutex_unlock(&_lock);

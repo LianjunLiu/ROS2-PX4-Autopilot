@@ -10,3 +10,5 @@ float64[10] param_a		# per channel: primitive parameter a
 float64[10] param_b		# per channel: primitive parameter b
 float64[10] param_c		# per channel: primitive parameter c
 float64[10] param_d		# per channel: primitive parameter d
+
+float64[10] value		# per channel: value consumed by the injection point; inactive = pre-attack input, DROP = last passed
