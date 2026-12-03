@@ -49,6 +49,9 @@ param set-default SIM_GZ_EC_MAX4 1200
 
 param set-default MPC_THR_HOVER 0.60
 
+# 降落下降速度 [m/s]：SITL 实验值 0.2，明显慢于默认 0.7（低于 PX4 推荐下限 0.6）
+param set-default MPC_LAND_SPEED 0.2
+
 # Disable the data-link-loss failsafe/arming requirement ("No connection to the GCS" preflight) for headless trials without QGC.
 param set-default NAV_DLL_ACT 0
 
